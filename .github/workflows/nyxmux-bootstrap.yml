@@ -1,0 +1,18 @@
+name: NyxMux bootstrap
+on: [workflow_dispatch, push]
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build aarch64 bootstrap for com.nyxmux
+        run: docker run --rm -v "$PWD:/home/builder/termux-packages" termux/package-builder ./scripts/build-bootstraps.sh --architectures aarch64
+      - name: List output
+        run: ls -lh bootstrap*.zip *.zip 2>/dev/null; find . -maxdepth 2 -name '*bootstrap*' -type f
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyxmux-bootstrap-aarch64
+          path: |
+            bootstrap*.zip
+            *.zip
