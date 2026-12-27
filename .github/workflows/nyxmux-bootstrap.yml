@@ -7,7 +7,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build aarch64 bootstrap for com.nyxmux
-        run: docker run --rm -e TERMUX_INSTALL_DEPS=false -v "$PWD:/home/builder/termux-packages" ghcr.io/termux/package-builder ./scripts/build-bootstraps.sh -f --architectures aarch64
+        env:
+          TERMUX_DOCKER_EXEC_EXTRA_ARGS: --env TERMUX_INSTALL_DEPS=false
+        run: ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
       - name: List output
         run: ls -lh bootstrap*.zip *.zip 2>/dev/null; find . -maxdepth 2 -name '*bootstrap*' -type f
       - uses: actions/upload-artifact@v4
